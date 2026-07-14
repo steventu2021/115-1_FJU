@@ -1,4 +1,4 @@
-name: Deploy school site
+name: Deploy 115-1_FJU
 
 on:
   push:
@@ -25,7 +25,7 @@ jobs:
       - name: Install dependencies
         run: pip install markdown jinja2 pyyaml
 
-      - name: Build site
+      - name: Build static site
         run: python scripts/build.py
 
       - name: Upload Pages artifact
