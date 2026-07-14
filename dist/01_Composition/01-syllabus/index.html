@@ -143,13 +143,7 @@
     </header>
 
     <main>
-      <p>或：</p>
-<pre><code>```bash
-python scripts/build.py
-```</code></pre>
-
-<p>GitHub Docs 也明確說明，fenced code block 後面加語言識別字，就能啟用語法高亮；語言名稱最好用小寫。[4]</p>
-<h2 id="3-mermaid">第 3 步：Mermaid 先用這個寫法</h2>
+      <h2 id="3-mermaid">第 3 步：Mermaid 先用這個寫法</h2>
 <p>Mermaid 最穩的方式是讓 Markdown 內出現 Mermaid 區塊，再由頁面載入 Mermaid script 去渲染。Mermaid 官方與實務範例都支援用 CDN script 在頁面載入後把圖表轉成 SVG。[5][3][1]</p>
 <p>但你現在的 <code>markdown.markdown()</code> 預設只會把：</p>
 <pre><code>```mermaid
