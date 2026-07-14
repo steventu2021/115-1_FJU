@@ -4,61 +4,256 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Syllabus</title>
+  <title>Site Build Workflow</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      max-width: 900px;
+      margin: 0;
+      background: #f7f8fa;
+      color: #1f2328;
+      line-height: 1.8;
+    }
+
+    .wrap {
+      max-width: 1040px;
       margin: 0 auto;
       padding: 2rem;
-      line-height: 1.8;
-      color: #222;
-      background: #fafafa;
     }
 
-    header {
-      border-bottom: 2px solid #ddd;
+    nav {
+      display: flex;
+      gap: 1rem;
       margin-bottom: 2rem;
-      padding-bottom: 1rem;
-    }
-
-    h1,
-    h2,
-    h3 {
-      color: #111;
-    }
-
-    pre,
-    code {
-      background: #f0f0f0;
-      border-radius: 6px;
-    }
-
-    pre {
-      padding: 1rem;
-      overflow-x: auto;
-    }
-
-    .meta {
-      color: #666;
       font-size: 0.95rem;
     }
 
-    a {
-      color: #0b57d0;
+    nav a {
+      color: #0969da;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      margin-bottom: 2rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid #d0d7de;
+    }
+
+    h1 {
+      margin-bottom: 0.5rem;
+      font-size: 2rem;
+    }
+
+    .meta {
+      color: #57606a;
+      font-size: 0.95rem;
+    }
+
+    main {
+      background: #fff;
+      border: 1px solid #d8dee4;
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    h2,
+    h3,
+    h4 {
+      margin-top: 2rem;
+      color: #1f2328;
+    }
+
+    p,
+    li {
+      font-size: 1rem;
+    }
+
+    code {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    pre {
+      border-radius: 12px;
+      overflow-x: auto;
+      padding: 1rem;
+    }
+
+    pre code {
+      font-size: 0.92rem;
+    }
+
+    blockquote {
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid #0969da;
+      background: #f6f8fa;
+      color: #57606a;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+    }
+
+    th,
+    td {
+      border: 1px solid #d0d7de;
+      padding: 0.75rem;
+      text-align: left;
+    }
+
+    th {
+      background: #f6f8fa;
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 10px;
+    }
+
+    .mermaid {
+      background: #fff;
+      border: 1px solid #d8dee4;
+      border-radius: 12px;
+      padding: 1rem;
+      overflow-x: auto;
+      margin: 1.5rem 0;
     }
   </style>
 </head>
 
 <body>
-  <header>
-    <h1>Syllabus</h1>
-    <div class="meta">Composition | Week 1 | 2026-09-15</div>
-  </header>
+  <div class="wrap">
+    <nav>
+      <a href="../../index.html">首頁</a>
+      <a href="../index.html">返回科目頁</a>
+    </nav>
 
-  <main>
-    
-  </main>
+    <header>
+      <h1>Site Build Workflow</h1>
+      <div class="meta">01 Composition
+      </div>
+    </header>
+
+    <main>
+      <p>或：</p>
+<pre><code>```bash
+python scripts/build.py
+```</code></pre>
+
+<p>GitHub Docs 也明確說明，fenced code block 後面加語言識別字，就能啟用語法高亮；語言名稱最好用小寫。[4]</p>
+<h2 id="3-mermaid">第 3 步：Mermaid 先用這個寫法</h2>
+<p>Mermaid 最穩的方式是讓 Markdown 內出現 Mermaid 區塊，再由頁面載入 Mermaid script 去渲染。Mermaid 官方與實務範例都支援用 CDN script 在頁面載入後把圖表轉成 SVG。[5][3][1]</p>
+<p>但你現在的 <code>markdown.markdown()</code> 預設只會把：</p>
+<pre><code>```mermaid
+graph TD
+A --> B
+```</code></pre>
+
+<p>轉成普通的 code block，不一定會自動變成 <code>&lt;div class="mermaid"&gt;</code>。<br />
+所以我們下一步要<strong>小改 <code>build.py</code></strong>，把 Mermaid code block 特別轉成 Mermaid 容器。</p>
+<h2 id="4-buildpy-mermaid">第 4 步：修改 <code>build.py</code> 支援 Mermaid</h2>
+<p>你在 <code>build.py</code> 加入這個 helper：</p>
+<pre><code class="language-python">def convert_mermaid_blocks(body: str) -&gt; str:
+    pattern = r&quot;```mermaid\s*\n(.*?)```&quot;
+    return re.sub(pattern, r'&lt;div class=&quot;mermaid&quot;&gt;\1&lt;/div&gt;', body, flags=re.DOTALL)
+</code></pre>
+<p>然後把原本：</p>
+<pre><code class="language-python">html = markdown.markdown(
+    body,
+    extensions=[&quot;fenced_code&quot;, &quot;tables&quot;, &quot;toc&quot;]
+)
+</code></pre>
+<p>改成：</p>
+<pre><code class="language-python">body = convert_mermaid_blocks(body)
+
+html = markdown.markdown(
+    body,
+    extensions=[&quot;fenced_code&quot;, &quot;tables&quot;, &quot;toc&quot;],
+    output_format=&quot;html5&quot;
+)
+</code></pre>
+<p>這樣你的 Markdown 裡如果有：</p>
+<pre><code>```mermaid
+graph TD
+  A[Student] --> B[Markdown]
+  B --> C[build.py]
+  C --> D[GitHub Pages]
+```</code></pre>
+
+<p>最後頁面就能被 Mermaid script 正常渲染成圖。[3][1][5]</p>
+<h2 id="5">第 5 步：測試一篇技術筆記</h2>
+<p>你現在找一篇 <code>.md</code>，加上這些內容測試：</p>
+<pre><code class="language-md"># Site Build Workflow
+
+## Python Example
+
+```python
+from pathlib import Path
+print(Path(&quot;notes&quot;).resolve())
+</code></pre>
+<h2 id="bash-example">Bash Example</h2>
+<pre><code class="language-bash">python scripts/build.py
+</code></pre>
+<h2 id="mermaid-example">Mermaid Example</h2>
+<pre><code class="language-mermaid">graph TD
+  A[Markdown Notes] --&gt; B[build.py]
+  B --&gt; C[dist/]
+  C --&gt; D[GitHub Pages]
+</code></pre>
+<pre><code>
+如果 `base.html` 和 `build.py` 都改好，本機預覽時就應該同時看到：
+- 高亮過的 Python/Bash code
+- Mermaid 圖表[1][4]
+
+## 第 6 步：重新 build 與預覽
+
+改完後執行：
+
+```powershell
+python scripts/build.py
+python -m http.server 8000 -d dist
+</code></pre>
+<p>然後打開本機站點測試。<br />
+如果本機正常，再 <code>git add . &amp;&amp; git commit &amp;&amp; git push</code>，GitHub Actions 就會把新版部署上去。[6][7]</p>
+<h2 id="7">第 7 步：這一步做完的價值</h2>
+<p>這一步做完之後，你的網站就不只是「Markdown 能看」，而是開始變成真正適合你這種資安/鑑識筆記的展示站：</p>
+<ul>
+<li>程式碼更好讀</li>
+<li>架構圖能直接寫在 Markdown</li>
+<li>報告時不用臨時截圖畫圖</li>
+<li>平時筆記與上台內容共用同一份來源[2][1]</li>
+</ul>
+<h2 id="_1">你現在先做這兩件事</h2>
+<ol>
+<li>把 <code>templates/base.html</code> 換成我上面那版  </li>
+<li>在 <code>build.py</code> 加入 <code>convert_mermaid_blocks()</code> 那段</li>
+</ol>
+<p>然後重新跑：</p>
+<pre><code class="language-powershell">python scripts/build.py
+</code></pre>
+<p>接著把其中一篇測試用 Markdown 貼給我，或直接告訴我：
+- code block 有沒有高亮
+- mermaid 有沒有成功變圖</p>
+<p>如果你要，我下一步可以直接幫你做 <strong>自動抓第一段當 summary</strong>，讓你幾乎不用再手動寫摘要。</p>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-bash.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-yaml.min.js"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true });
+  </script>
 </body>
 
 </html>
