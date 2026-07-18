@@ -4,48 +4,118 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>115-1_FJU</title>
-  <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 2rem;
-      line-height: 1.8;
-      background: #fafafa;
-      color: #222;
-    }
-    a { color: #0b57d0; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    ul { list-style: none; padding: 0; }
-    li {
-      padding: 1.25rem;
-      margin-bottom: 1rem;
-      border: 1px solid #ddd;
-      border-radius: 10px;
-      background: white;
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/style.css">
 </head>
-<body>
-  <h1>115-1_FJU</h1>
-  <p>本學期作業與課程筆記。</p>
-  <ul>
+<body class="homepage">
+  <div class="wrap">
+    <nav class="page-nav">
+      <a href="../index.html">115-1_FJU</a>
+      <button class="theme-toggle" id="theme-toggle">🌙</button>
+    </nav>
+
+    <h1>115-1_FJU</h1>
+    <p class="subtitle">本學期作業與課程筆記</p>
+
     
-            <li>
-              <h2><a href="./01_Composition/">01 Composition</a></h2>
-              <p>1 篇筆記</p>
-            </li>
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="搜尋筆記..." autocomplete="off">
+    </div>
+    <div id="search-results"></div>
+    
+
+    <ul class="subject-list">
+      
+      <li class="subject-card">
+        <h2><a href="./01_Composition/">01 Composition</a></h2>
+        <div class="count">1 篇筆記</div>
+        
+        <ul class="recent-notes">
+          
+          <li>
+            <a href="./01_Composition/01-syllabus/">Site Build Workflow</a>
             
-            <li>
-              <h2><a href="./01_Conversation/">01 Conversation</a></h2>
-              <p>1 篇筆記</p>
-            </li>
+          </li>
+          
+        </ul>
+        
+      </li>
+      
+      <li class="subject-card">
+        <h2><a href="./01_Conversation/">01 Conversation</a></h2>
+        <div class="count">1 篇筆記</div>
+        
+        <ul class="recent-notes">
+          
+          <li>
+            <a href="./01_Conversation/01-syllabus/">01 Syllabus</a>
             
-            <li>
-              <h2><a href="./digital-forensics/">Digital Forensics</a></h2>
-              <p>1 篇筆記</p>
-            </li>
+          </li>
+          
+        </ul>
+        
+      </li>
+      
+      <li class="subject-card">
+        <h2><a href="./digital-forensics/">Digital Forensics</a></h2>
+        <div class="count">1 篇筆記</div>
+        
+        <ul class="recent-notes">
+          
+          <li>
+            <a href="./digital-forensics/01-intro/">文章標題</a>
             
-  </ul>
+          </li>
+          
+        </ul>
+        
+      </li>
+      
+      <li class="subject-card">
+        <h2><a href="./基礎韓文/">基礎韓文</a></h2>
+        <div class="count">1 篇筆記</div>
+        
+        <ul class="recent-notes">
+          
+          <li>
+            <a href="./基礎韓文/01-動詞變化-現在式-過去式/">韓語動詞變化：現在式 + 過去式</a>
+            <span class="meta"> | 2025-07-16</span>
+          </li>
+          
+        </ul>
+        
+      </li>
+      
+    </ul>
+  </div>
+
+  <script src="static/script.js"></script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/minisearch@7.1.1/dist/umd/index.min.js"></script>
+  <script>
+    (function () {
+      var index = new MiniSearch({
+        fields: ['title', 'summary', 'tags', 'content'],
+        storeFields: ['title', 'summary', 'url']
+      });
+      var docs = [{"id": "01_Composition-01-syllabus", "title": "Site Build Workflow", "summary": "Mermaid 最穩的方式是讓 Markdown 內出現 Mermaid 區塊，再由頁面載入 Mermaid script 去渲染。Mermaid 官方與實務範例都支援用 CDN script 在頁面載入後把圖表轉成 SVG。[5][3][1]", "tags": "", "content": "第 3 步：Mermaid 先用這個寫法\nMermaid 最穩的方式是讓 Markdown 內出現 Mermaid 區塊，再由頁面載入 Mermaid script 去渲染。Mermaid 官方與實務範例都支援用 CDN script 在頁面載入後把圖表轉成 SVG。[5][3][1]\n但你現在的 markdown.markdown() 預設只會把：\ngraph TD\nA --> B\n\n\n轉成普通的 code block，不一定會自動變成 &lt;div class=\"mermaid\"&gt;。\n所以我們下一步要小改 build.py，把 Mermaid code block 特別轉成 Mermaid 容器。\n第 4 步：修改 build.py 支援 Mermaid\n你在 build.py 加入這個 helper：\ndef convert_mermaid_blocks(body: str) -&gt; str:\n    pattern = r&quot;```mermaid\\s*\\n(.*?)```&quot;\n    return re.sub(pattern, r'&lt;div class=&quot;mermaid&quot;&gt;\\1&lt;/div&gt;', body, flags=re.DOTALL)\n\n然後把原本：\nhtml = markdown.markdown(\n    body,\n    extensions=[&quot;fenced_code&quot;, &quot;tables&quot;, &quot;toc&quot;]\n)\n\n改成：\nbody = convert_mermaid_blocks(body)\n\nhtml = markdown.markdown(\n    body,\n    extensions=[&quot;fenced_code&quot;, &quot;tables&quot;, &quot;toc&quot;],\n    output_format=&quot;html5&quot;\n)\n\n這樣你的 Markdown 裡如果有：\ngraph TD\n  A[Student] --> B[Markdown]\n  B --> C[build.py]\n  C --> D[GitHub Pages]\n\n\n最後頁面就能被 Mermaid script 正常渲染成圖。[3][1][5]\n第 5 步：測試一篇技術筆記\n你現在找一篇 .md，加上這些內容測試：\n# Site Build Workflow\n\n## Python Example\n\n```python\nfrom pathlib import Path\nprint(Path(&quot;notes&quot;).resolve())\n\nBash Example\npython scripts/build.py\n\nMermaid Example\ngraph TD\n  A[Markdown Notes] --> B[build.py]\n  B --> C[dist/]\n  C --> D[GitHub Pages]\n\n\n\n如果 `base.html` 和 `build.py` 都改好，本機預覽時就應該同時看到：\n- 高亮過的 Python/Bash code\n- Mermaid 圖表[1][4]\n\n## 第 6 步：重新 build 與預覽\n\n改完後執行：\n\n```powershell\npython scripts/build.py\npython -m http.server 8000 -d dist\n\n然後打開本機站點測試。\n如果本機正常，再 git add . &amp;&amp; git commit &amp;&amp; git push，GitHub Actions 就會把新版部署上去。[6][7]\n第 7 步：這一步做完的價值\n這一步做完之後，你的網站就不只是「Markdown 能看」，而是開始變成真正適合你這種資安/鑑識筆記的展示站：\n\n程式碼更好讀\n架構圖能直接寫在 Markdown\n報告時不用臨時截圖畫圖\n平時筆記與上台內容共用同一份來源[2][1]\n\n你現在先做這兩件事\n\n把 templates/base.html 換成我上面那版  \n在 build.py 加入 convert_mermaid_blocks() 那段\n\n然後重新跑：\npython scripts/build.py\n\n接著把其中一篇測試用 Markdown 貼給我，或直接告訴我：\n- code block 有沒有高亮\n- mermaid 有沒有成功變圖\n如果你要，我下一步可以直接幫你做 自動抓第一段當 summary，讓你幾乎不用再手動寫摘要。", "url": "./01_Composition/01-syllabus/"}, {"id": "01_Conversation-01-syllabus", "title": "01 Syllabus", "summary": "", "tags": "", "content": "", "url": "./01_Conversation/01-syllabus/"}, {"id": "digital-forensics-01-intro", "title": "文章標題", "summary": "- ...", "tags": "", "content": "文章標題\n重點\n\n...\n\nDigital Forensics Introduction\n課程重點\n\n數位鑑識的定義\n證據保存的重要性\n基本調查流程\n\n我的筆記\n這是一份用 Markdown 撰寫的作業測試。", "url": "./digital-forensics/01-intro/"}, {"id": "基礎韓文-01-動詞變化-現在式-過去式", "title": "韓語動詞變化：現在式 + 過去式", "summary": "韓語動詞現在式與過去式的三種階層變化（敬語、口語、半語），依語幹類型分類整理。", "tags": "韓文 動詞變化 現在式 過去式 文法", "content": "韓語動詞變化：現在式 + 過去式\n1. 하다 型動詞\n規則： 하다 → 합니/해/해 (敬語/口語/半語)\n\n\n\n單字\n變化\n敬語\n口語\n半語\n\n\n\n\n감사하다（感謝）\n現在式\n감사합니다 (gamsahamnida)\n감사해요 (gamsahaeyo)\n감사해 (gamsahae)\n\n\n\n過去式\n감사했습니다 (gamsahaetseumnida)\n감사했어요 (gamsahaesseoyo)\n감사했어 (gamsahaesseo)\n\n\n죄송하다（道歉）\n現在式\n죄송합니다 (joesonghamnida)\n죄송해요 (joesonghaeyo)\n죄송해 (joesonghae)\n\n\n\n過去式\n죄송했습니다 (joesonghaetseumnida)\n죄송했어요 (joesonghaesseoyo)\n죄송했어 (joesonghaesseo)\n\n\n좋아하다（喜歡）\n現在式\n좋아합니다 (johahamnida)\n좋아해요 (johahaeyo)\n좋아해 (johahae)\n\n\n\n過去式\n좋아했습니다 (johaetseumnida)\n좋아했어요 (johaesseoyo)\n좋아했어 (johaesseo)\n\n\n사랑하다（愛）\n現在式\n사랑합니다 (saranghamnida)\n사랑해요 (saranghaeyo)\n사랑해 (saranghae)\n\n\n\n過去式\n사랑했습니다 (saranghaetseumnida)\n사랑했어요 (saranghaesseoyo)\n사랑했어 (saranghaesseo)\n\n\n청소하다（打掃）\n現在式\n청소합니다 (cheongsohamnida)\n청소해요 (cheongsohaeyo)\n청소해 (cheongsohae)\n\n\n\n過去式\n청소했습니다 (cheongsohaetseumnida)\n청소했어요 (cheongsohaesseoyo)\n청소했어 (cheongsohaesseo)\n\n\n이야기하다（聊天、說話）\n現在式\n이야기합니다 (iyagihamnida)\n이야기해요 (iyagihaeyo)\n이야기해 (iyagihae)\n\n\n\n過去式\n이야기했습니다 (iyagihaetseumnida)\n이야기했어요 (iyagihaesseoyo)\n이야기했어 (iyagihaesseo)\n\n\n빨래하다（洗衣服）\n現在式\n빨래합니다 (ppallaehamnida)\n빨래해요 (ppallaehaeyo)\n빨래해 (ppallaehae)\n\n\n\n過去式\n빨래했습니다 (ppallaehaetseumnida)\n빨래했어요 (ppallaehaesseoyo)\n빨래했어 (ppallaehaesseo)\n\n\n\n2. 形容詞 / 存在動詞（좋다 / 있다 系列）\n規則： 語幹有 ㅏ、ㅗ → -았；其他 → -었\n\n\n\n單字\n變化\n敬語\n口語\n半語\n\n\n\n\n좋다（覺得好）\n現在式\n좋습니다 (joseumnida)\n좋아요 (joayo)\n좋아 (joa)\n\n\n\n過去式\n좋았습니다 (joasseumnida)\n좋았어요 (joasseoyo)\n좋았어 (joasseo)\n\n\n먹다（吃）\n現在式\n먹습니다 (meokseumnida)\n먹어요 (meogeoyo)\n먹어 (meogeo)\n\n\n\n過去式\n먹었습니다 (meogeotseumnida)\n먹었어요 (meogeosseoyo)\n먹었어 (meogeosseo)\n\n\n앉다（坐）\n現在式\n앉습니다 (anseumnida)\n앉아요 (anjayo)\n앉아 (anja)\n\n\n\n過去式\n앉았습니다 (anjasseumnida)\n앉았어요 (anjasseoyo)\n앉았어 (anjasseo)\n\n\n있다（有、在）\n現在式\n있습니다 (isseumnida)\n있어요 (isseoyo)\n있어 (isseo)\n\n\n\n過去式\n있었습니다 (isseotseumnida)\n있었어요 (isseosseoyo)\n있었어 (isseosseo)\n\n\n없다（沒有、不在）\n現在式\n없습니다 (eopsseumnida)\n없어요 (eopsseoyo)\n없어 (eopsseo)\n\n\n\n過去式\n없었습니다 (eopseotseumnida)\n없었어요 (eopseosseoyo)\n없었어 (eopseosseo)\n\n\n읽다（讀、看書）\n現在式\n읽습니다 (ilgseumnida)\n읽어요 (ilgeoyo)\n읽어 (ilgeo)\n\n\n\n過去式\n읽었습니다 (ilgeotseumnida)\n읽었어요 (ilgeosseoyo)\n읽었어 (ilgeosseo)\n\n\n맛있다（好吃、好喝）\n現在式\n맛있습니다 (masitseumnida)\n맛있어요 (masisseoyo)\n맛있어 (masisseo)\n\n\n\n過去式\n맛있었습니다 (masitseotseumnida)\n맛있었어요 (masisseosseoyo)\n맛있었어 (masisseosseo)\n\n\n\n3. 一般動詞（가다 / 사다 系列）\n規則： -다 去掉後接 -ㅂ니다 / -요 / -；過去式 -았/-었\n\n\n\n單字\n變化\n敬語\n口語\n半語\n\n\n\n\n가다（去）\n現在式\n갑니다 (gamnida)\n가요 (gayo)\n가 (ga)\n\n\n\n過去式\n갔습니다 (gasseumnida)\n갔어요 (gasseoyo)\n갔어 (gasseo)\n\n\n사다（買）\n現在式\n삽니다 (samnida)\n사요 (sayo)\n사 (sa)\n\n\n\n過去式\n샀습니다 (sasseumnida)\n샀어요 (sasseoyo)\n샀어 (sasseo)\n\n\n자다（睡覺）\n現在式\n잡니다 (jamnida)\n자요 (jayo)\n자 (ja)\n\n\n\n過去式\n잤습니다 (jasseumnida)\n잤어요 (jasseoyo)\n잤어 (jasseo)\n\n\n서다（站）\n現在式\n섭니다 (seomnida)\n서요 (seoyo)\n서 (seo)\n\n\n\n過去式\n섰습니다 (seosseumnida)\n섰어요 (seosseoyo)\n섰어 (seosseo)\n\n\n보내다（寄、送、度過）\n現在式\n보냅니다 (bonaemnida)\n보내요 (bonaeyo)\n보내 (bonae)\n\n\n\n過去式\n보냈습니다 (bonaesseumnida)\n보냈어요 (bonaesseoyo)\n보냈어 (bonaesseo)\n\n\n만나다（見面、碰面）\n現在式\n만납니다 (mannamnida)\n만나요 (mannayo)\n만나 (manna)\n\n\n\n過去式\n만났습니다 (mannatseumnida)\n만났어요 (mannatseoyo)\n만났어 (mannatseo)\n\n\n나가다（出去）\n現在式\n나갑니다 (nagamnida)\n나가요 (nagayo)\n나가 (naga)\n\n\n\n過去式\n나갔습니다 (nagasseumnida)\n나갔어요 (nagasseoyo)\n나갔어 (nagasseo)\n\n\n\n4. 一般動詞（보다 / 오다 系列）\n規則： 語幹最後母音 ㅏ、ㅗ 結尾 → -아/-았；-하다 除外其他 → -어/-었\n\n\n\n單字\n變化\n敬語\n口語\n半語\n\n\n\n\n보다（看）\n現在式\n봅니다 (bomnida)\n봐요 (bwayo)\n봐 (bwa)\n\n\n\n過去式\n봤습니다 (bwasseumnida)\n봤어요 (bwasseoyo)\n봤어 (bwasseo)\n\n\n오다（來）\n現在式\n옵니다 (omnida)\n와요 (wayo)\n와 (wa)\n\n\n\n過去式\n왔습니다 (wasseumnida)\n왔어요 (wasseoyo)\n왔어 (wasseo)\n\n\n마시다（喝）\n現在式\n마십니다 (masimnida)\n마셔요 (masyeoyo)\n마셔 (masyeo)\n\n\n\n過去式\n마셨습니다 (masyeosseumnida)\n마셨어요 (masyeosseoyo)\n마셨어 (masyeosseo)\n\n\n배우다（學、學習）\n現在式\n배웁니다 (baeumnida)\n배워요 (baewoyo)\n배워 (baewo)\n\n\n\n過去式\n배웠습니다 (baewosseumnida)\n배웠어요 (baewosseoyo)\n배웠어 (baewosseo)\n\n\n기다리다（等待）\n現在式\n기다립니다 (gidarimnida)\n기다려요 (gidaryeoyo)\n기다려 (gidaryeo)\n\n\n\n過去式\n기다렸습니다 (gidaryeosseumnida)\n기다렸어요 (gidaryeosseoyo)\n기다렸어 (gidaryeosseo)\n\n\n주다（給）\n現在式\n줍니다 (jubnida)\n줘요 (jwoyo)\n줘 (jwo)\n\n\n\n過去式\n줬습니다 (jwosseumnida)\n줬어요 (jwosseoyo)\n줬어 (jwosseo)\n\n\n가르치다（教）\n現在式\n가르칩니다 (gareuchimnida)\n가르쳐요 (gareuchyeoyo)\n가르쳐 (gareuchyeo)\n\n\n\n過去式\n가르쳤습니다 (gareuchyeosseumnida)\n가르쳤어요 (gareuchyeosseoyo)\n가르쳤어 (gareuchyeosseo)\n\n\n\n\n變化規則摘要\n\n\n\n類型\n現在式敬語\n現在式口語\n現在式半語\n過去式規則\n\n\n\n\n하다 型\n-합니다\n-해요\n-해\n-했습니다 / -했어요 / -했어\n\n\nㅏ/ㅗ 語幹（좋다、가다）\n-습니다 / -ㅂ니다\n-아요\n-아\n-았습니다 / -았어요 / -았어\n\n\n其他語幹（먹다、읽다）\n-습니다\n-어요\n-어\n-었습니다 / -었어요 / -었어\n\n\n-르 特殊（기다리다、가르치다）\n-릅니다 / -릅니다\n-려요 / -쳐요\n-려 / -쳐\n-렸습니다 / -쳤습니다", "url": "./基礎韓文/01-動詞變化-現在式-過去式/"}];
+      index.addAll(docs);
+
+      var input = document.getElementById('search-input');
+      var results = document.getElementById('search-results');
+      input.addEventListener('input', function () {
+        var q = input.value.trim();
+        if (!q) { results.innerHTML = ''; return; }
+        var hits = index.search(q, { prefix: true, fuzzy: 0.2 });
+        if (!hits.length) { results.innerHTML = '<p style="color:var(--text-meta)">沒有結果</p>'; return; }
+        results.innerHTML = '<ul class="search-results">' + hits.map(function (h) {
+          return '<li><a href="' + h.url + '">' + h.title + '</a><p class="context">' + (h.summary || '') + '</p></li>';
+        }).join('') + '</ul>';
+      });
+    })();
+  </script>
+  
 </body>
 </html>

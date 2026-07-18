@@ -1,159 +1,85 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Site Build Workflow</title>
-
-  <link href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
-  <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      margin: 0;
-      background: #f7f8fa;
-      color: #1f2328;
-      line-height: 1.8;
-    }
-
-    .wrap {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 2rem;
-    }
-
-    nav {
-      display: flex;
-      gap: 1rem;
-      margin-bottom: 2rem;
-      font-size: 0.95rem;
-    }
-
-    nav a {
-      color: #0969da;
-      text-decoration: none;
-    }
-
-    nav a:hover {
-      text-decoration: underline;
-    }
-
-    header {
-      margin-bottom: 2rem;
-      padding-bottom: 1.25rem;
-      border-bottom: 1px solid #d0d7de;
-    }
-
-    h1 {
-      margin-bottom: 0.5rem;
-      font-size: 2rem;
-    }
-
-    .meta {
-      color: #57606a;
-      font-size: 0.95rem;
-    }
-
-    main {
-      background: #fff;
-      border: 1px solid #d8dee4;
-      border-radius: 14px;
-      padding: 2rem;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
-    }
-
-    h2,
-    h3,
-    h4 {
-      margin-top: 2rem;
-      color: #1f2328;
-    }
-
-    p,
-    li {
-      font-size: 1rem;
-    }
-
-    code {
-      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-    }
-
-    pre {
-      border-radius: 12px;
-      overflow-x: auto;
-      padding: 1rem;
-    }
-
-    pre code {
-      font-size: 0.92rem;
-    }
-
-    blockquote {
-      margin: 1.5rem 0;
-      padding: 0.75rem 1rem;
-      border-left: 4px solid #0969da;
-      background: #f6f8fa;
-      color: #57606a;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 1.5rem 0;
-    }
-
-    th,
-    td {
-      border: 1px solid #d0d7de;
-      padding: 0.75rem;
-      text-align: left;
-    }
-
-    th {
-      background: #f6f8fa;
-    }
-
-    img {
-      max-width: 100%;
-      border-radius: 10px;
-    }
-
-    .mermaid {
-      background: #fff;
-      border: 1px solid #d8dee4;
-      border-radius: 12px;
-      padding: 1rem;
-      overflow-x: auto;
-      margin: 1.5rem 0;
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../static/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css">
 </head>
-
 <body>
+  <div id="progress-bar"></div>
+
   <div class="wrap">
-    <nav>
-      <a href="../../index.html">首頁</a>
-      <a href="../index.html">返回科目頁</a>
+    <nav class="page-nav">
+      <a href="../../index.html">115-1_FJU</a>
+      <a href="../index.html">返回</a>
+      <button class="theme-toggle" id="theme-toggle">🌙</button>
     </nav>
 
-    <header>
-      <h1>Site Build Workflow</h1>
-      <div class="meta">01 Composition
-      </div>
-    </header>
+    <div class="article-layout">
+      
+      <aside class="sidebar-toc">
+        <nav>
+          
+          <a href="#第-3-步mermaid-先用這個寫法">第 3 步：Mermaid 先用這個寫法</a>
+          
+          <a href="#第-4-步修改-buildpy-支援-mermaid">第 4 步：修改 build.py 支援 Mermaid</a>
+          
+          <a href="#第-5-步測試一篇技術筆記">第 5 步：測試一篇技術筆記</a>
+          
+          <a href="#bash-example">Bash Example</a>
+          
+          <a href="#mermaid-example">Mermaid Example</a>
+          
+          <a href="#第-7-步這一步做完的價值">第 7 步：這一步做完的價值</a>
+          
+          <a href="#你現在先做這兩件事">你現在先做這兩件事</a>
+          
+        </nav>
+      </aside>
+      
 
-    <main>
-      <h2 id="3-mermaid">第 3 步：Mermaid 先用這個寫法</h2>
+      <article>
+        <header>
+          <h1>Site Build Workflow</h1>
+          <div class="meta">
+            01 Composition
+            
+            
+          </div>
+          
+        </header>
+
+        
+        <details class="toc">
+          <summary>目錄</summary>
+          <ul>
+<li style="padding-left:0px"><a href="#第-3-步mermaid-先用這個寫法">第 3 步：Mermaid 先用這個寫法</a></li>
+<li style="padding-left:0px"><a href="#第-4-步修改-buildpy-支援-mermaid">第 4 步：修改 build.py 支援 Mermaid</a></li>
+<li style="padding-left:0px"><a href="#第-5-步測試一篇技術筆記">第 5 步：測試一篇技術筆記</a></li>
+<li style="padding-left:0px"><a href="#bash-example">Bash Example</a></li>
+<li style="padding-left:0px"><a href="#mermaid-example">Mermaid Example</a></li>
+<li style="padding-left:0px"><a href="#第-7-步這一步做完的價值">第 7 步：這一步做完的價值</a></li>
+<li style="padding-left:0px"><a href="#你現在先做這兩件事">你現在先做這兩件事</a></li>
+</ul>
+        </details>
+        
+
+        <main>
+          <h2 id="第-3-步mermaid-先用這個寫法">第 3 步：Mermaid 先用這個寫法</h2>
 <p>Mermaid 最穩的方式是讓 Markdown 內出現 Mermaid 區塊，再由頁面載入 Mermaid script 去渲染。Mermaid 官方與實務範例都支援用 CDN script 在頁面載入後把圖表轉成 SVG。[5][3][1]</p>
 <p>但你現在的 <code>markdown.markdown()</code> 預設只會把：</p>
-<pre><code>```mermaid
-graph TD
+<pre><code><div class="mermaid">graph TD
 A --> B
-```</code></pre>
+</div></code></pre>
 
-<p>轉成普通的 code block，不一定會自動變成 <code>&lt;div class="mermaid"&gt;</code>。<br />
+<p>轉成普通的 code block，不一定會自動變成 <code>&lt;div class="mermaid"&gt;</code>。<br>
 所以我們下一步要<strong>小改 <code>build.py</code></strong>，把 Mermaid code block 特別轉成 Mermaid 容器。</p>
-<h2 id="4-buildpy-mermaid">第 4 步：修改 <code>build.py</code> 支援 Mermaid</h2>
+<h2 id="第-4-步修改-buildpy-支援-mermaid">第 4 步：修改 <code>build.py</code> 支援 Mermaid</h2>
 <p>你在 <code>build.py</code> 加入這個 helper：</p>
 <pre><code class="language-python">def convert_mermaid_blocks(body: str) -&gt; str:
     pattern = r&quot;```mermaid\s*\n(.*?)```&quot;
@@ -175,15 +101,14 @@ html = markdown.markdown(
 )
 </code></pre>
 <p>這樣你的 Markdown 裡如果有：</p>
-<pre><code>```mermaid
-graph TD
+<pre><code><div class="mermaid">graph TD
   A[Student] --> B[Markdown]
   B --> C[build.py]
   C --> D[GitHub Pages]
-```</code></pre>
+</div></code></pre>
 
 <p>最後頁面就能被 Mermaid script 正常渲染成圖。[3][1][5]</p>
-<h2 id="5">第 5 步：測試一篇技術筆記</h2>
+<h2 id="第-5-步測試一篇技術筆記">第 5 步：測試一篇技術筆記</h2>
 <p>你現在找一篇 <code>.md</code>，加上這些內容測試：</p>
 <pre><code class="language-md"># Site Build Workflow
 
@@ -197,11 +122,12 @@ print(Path(&quot;notes&quot;).resolve())
 <pre><code class="language-bash">python scripts/build.py
 </code></pre>
 <h2 id="mermaid-example">Mermaid Example</h2>
-<pre><code class="language-mermaid">graph TD
-  A[Markdown Notes] --&gt; B[build.py]
-  B --&gt; C[dist/]
-  C --&gt; D[GitHub Pages]
-</code></pre>
+<div class="mermaid">graph TD
+  A[Markdown Notes] --> B[build.py]
+  B --> C[dist/]
+  C --> D[GitHub Pages]
+</div>
+
 <pre><code>
 如果 `base.html` 和 `build.py` 都改好，本機預覽時就應該同時看到：
 - 高亮過的 Python/Bash code
@@ -215,9 +141,9 @@ print(Path(&quot;notes&quot;).resolve())
 python scripts/build.py
 python -m http.server 8000 -d dist
 </code></pre>
-<p>然後打開本機站點測試。<br />
+<p>然後打開本機站點測試。<br>
 如果本機正常，再 <code>git add . &amp;&amp; git commit &amp;&amp; git push</code>，GitHub Actions 就會把新版部署上去。[6][7]</p>
-<h2 id="7">第 7 步：這一步做完的價值</h2>
+<h2 id="第-7-步這一步做完的價值">第 7 步：這一步做完的價值</h2>
 <p>這一步做完之後，你的網站就不只是「Markdown 能看」，而是開始變成真正適合你這種資安/鑑識筆記的展示站：</p>
 <ul>
 <li>程式碼更好讀</li>
@@ -225,7 +151,7 @@ python -m http.server 8000 -d dist
 <li>報告時不用臨時截圖畫圖</li>
 <li>平時筆記與上台內容共用同一份來源[2][1]</li>
 </ul>
-<h2 id="_1">你現在先做這兩件事</h2>
+<h2 id="你現在先做這兩件事">你現在先做這兩件事</h2>
 <ol>
 <li>把 <code>templates/base.html</code> 換成我上面那版  </li>
 <li>在 <code>build.py</code> 加入 <code>convert_mermaid_blocks()</code> 那段</li>
@@ -237,7 +163,20 @@ python -m http.server 8000 -d dist
 - code block 有沒有高亮
 - mermaid 有沒有成功變圖</p>
 <p>如果你要，我下一步可以直接幫你做 <strong>自動抓第一段當 summary</strong>，讓你幾乎不用再手動寫摘要。</p>
-    </main>
+        </main>
+
+        
+
+        <div class="page-footer">
+          <div>
+            
+          </div>
+          <div class="next">
+            
+          </div>
+        </div>
+      </article>
+    </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
@@ -248,6 +187,6 @@ python -m http.server 8000 -d dist
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
     mermaid.initialize({ startOnLoad: true });
   </script>
+  <script src="../../static/script.js"></script>
 </body>
-
 </html>

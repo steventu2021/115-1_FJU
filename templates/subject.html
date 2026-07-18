@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ subject_title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/style.css">
+</head>
+<body class="subject-page">
+  <div class="wrap">
+    <nav class="page-nav">
+      <a href="../index.html">← 回首頁</a>
+      <button class="theme-toggle" id="theme-toggle">🌙</button>
+    </nav>
+
+    <h1>{{ subject_title }}</h1>
+
+    {% if all_tags %}
+    <div class="tag-filter">
+      <a class="tag" href=".">全部</a>
+      {% for tag in all_tags %}
+      <a class="tag" href="?tag={{ tag }}">{{ tag }}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <ul class="note-list">
+      {% for page in pages %}
+      <li>
+        <h3><a href="{{ page.link }}">{{ page.title }}</a></h3>
+        <div class="meta">
+          {% if page.week %}Week {{ page.week }}{% endif %}
+          {% if page.week and page.date %} | {% endif %}
+          {% if page.date %}{{ page.date }}{% endif %}
+          {% if page.tags %}
+          <span class="tags">
+            {% for tag in page.tags %}
+            <span class="tag">{{ tag }}</span>
+            {% endfor %}
+          </span>
+          {% endif %}
+        </div>
+        {% if page.summary %}
+        <p class="summary">{{ page.summary }}</p>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <script src="../static/script.js"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var activeTag = params.get('tag');
+      if (activeTag) {
+        document.querySelectorAll('.tag-filter .tag').forEach(function (t) {
+          if (t.textContent === activeTag) t.classList.add('active');
+        });
+        document.querySelectorAll('.note-list li').forEach(function (li) {
+          var tags = li.querySelectorAll('.tag');
+          var match = false;
+          tags.forEach(function (t) {
+            if (t.textContent === activeTag) match = true;
+          });
+          li.style.display = match ? '' : 'none';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

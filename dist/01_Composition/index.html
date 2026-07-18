@@ -4,33 +4,74 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>01 Composition</title>
-  <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 2rem;
-      line-height: 1.8;
-      background: #fafafa;
-      color: #222;
-    }
-    a { color: #0b57d0; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    li { margin-bottom: 1.5rem; }
-    .back { margin-bottom: 1.5rem; display: inline-block; }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/style.css">
 </head>
-<body>
-  <a class="back" href="../index.html">← 回首頁</a>
-  <h1>01 Composition</h1>
-  <ul>
+<body class="subject-page">
+  <div class="wrap">
+    <nav class="page-nav">
+      <a href="../index.html">← 回首頁</a>
+      <button class="theme-toggle" id="theme-toggle">🌙</button>
+    </nav>
+
+    <h1>01 Composition</h1>
+
     
-            <li>
-              <h3><a href="./01-syllabus/">Site Build Workflow</a></h3>
-              <div> </div>
-              <p>None</p>
-            </li>
-            
-  </ul>
+    <div class="tag-filter">
+      <a class="tag" href=".">全部</a>
+      
+      <a class="tag" href="?tag=動詞變化">動詞變化</a>
+      
+      <a class="tag" href="?tag=文法">文法</a>
+      
+      <a class="tag" href="?tag=現在式">現在式</a>
+      
+      <a class="tag" href="?tag=過去式">過去式</a>
+      
+      <a class="tag" href="?tag=韓文">韓文</a>
+      
+    </div>
+    
+
+    <ul class="note-list">
+      
+      <li>
+        <h3><a href="./01-syllabus/">Site Build Workflow</a></h3>
+        <div class="meta">
+          
+          
+          
+          
+        </div>
+        
+        <p class="summary">Mermaid 最穩的方式是讓 Markdown 內出現 Mermaid 區塊，再由頁面載入 Mermaid script 去渲染。Mermaid 官方與實務範例都支援用 CDN script 在頁面載入後把圖表轉成 SVG。[5][3][1]</p>
+        
+      </li>
+      
+    </ul>
+  </div>
+
+  <script src="../static/script.js"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var activeTag = params.get('tag');
+      if (activeTag) {
+        document.querySelectorAll('.tag-filter .tag').forEach(function (t) {
+          if (t.textContent === activeTag) t.classList.add('active');
+        });
+        document.querySelectorAll('.note-list li').forEach(function (li) {
+          var tags = li.querySelectorAll('.tag');
+          var match = false;
+          tags.forEach(function (t) {
+            if (t.textContent === activeTag) match = true;
+          });
+          li.style.display = match ? '' : 'none';
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

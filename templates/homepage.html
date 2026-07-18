@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ site_title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body class="homepage">
+  <div class="wrap">
+    <nav class="page-nav">
+      <a href="../index.html">115-1_FJU</a>
+      <button class="theme-toggle" id="theme-toggle">🌙</button>
+    </nav>
+
+    <h1>{{ site_title }}</h1>
+    <p class="subtitle">{{ description }}</p>
+
+    {% if search_index %}
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="搜尋筆記..." autocomplete="off">
+    </div>
+    <div id="search-results"></div>
+    {% endif %}
+
+    <ul class="subject-list">
+      {% for subject in subjects %}
+      <li class="subject-card">
+        <h2><a href="{{ subject.link }}">{{ subject.title }}</a></h2>
+        <div class="count">{{ subject.count }} 篇筆記</div>
+        {% if subject.recent %}
+        <ul class="recent-notes">
+          {% for note in subject.recent %}
+          <li>
+            <a href="{{ note.link }}">{{ note.title }}</a>
+            {% if note.date %}<span class="meta"> | {{ note.date }}</span>{% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <script src="static/script.js"></script>
+  {% if search_index %}
+  <script src="https://cdn.jsdelivr.net/npm/minisearch@7.1.1/dist/umd/index.min.js"></script>
+  <script>
+    (function () {
+      var index = new MiniSearch({
+        fields: ['title', 'summary', 'tags', 'content'],
+        storeFields: ['title', 'summary', 'url']
+      });
+      var docs = {{ search_index }};
+      index.addAll(docs);
+
+      var input = document.getElementById('search-input');
+      var results = document.getElementById('search-results');
+      input.addEventListener('input', function () {
+        var q = input.value.trim();
+        if (!q) { results.innerHTML = ''; return; }
+        var hits = index.search(q, { prefix: true, fuzzy: 0.2 });
+        if (!hits.length) { results.innerHTML = '<p style="color:var(--text-meta)">沒有結果</p>'; return; }
+        results.innerHTML = '<ul class="search-results">' + hits.map(function (h) {
+          return '<li><a href="' + h.url + '">' + h.title + '</a><p class="context">' + (h.summary || '') + '</p></li>';
+        }).join('') + '</ul>';
+      });
+    })();
+  </script>
+  {% endif %}
+</body>
+</html>
