@@ -146,6 +146,8 @@ def build_site():
         title = meta.get("title") or extract_title_from_markdown(body, page_slug)
         week = meta.get("week", "")
         date = meta.get("date", "")
+        if not isinstance(date, str):
+            date = date.isoformat() if date else ""
         summary = meta.get("summary", "") or extract_first_paragraph(body)
         tags = meta.get("tags", [])
         if isinstance(tags, str):
